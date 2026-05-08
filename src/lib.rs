@@ -19,37 +19,42 @@ pub type FreqSample = Vec<ComplexData>;
 
 /* User-defined enumerations */
 
+#[derive(PartialEq, PartialOrd)]
 pub enum Color { Black = 1, White, Red, Green, Blue, Yellow, Magenta, 
 					  Cyan, Orange, Pink, Brown, Purple, Silver, Gold }
+
+#[derive(PartialEq, PartialOrd)]
 pub enum FIRFilter { LowPass = 1, HighPass }
+
+#[derive(PartialEq, PartialOrd)]
 pub enum IIRFilter { LowPass = 1, HighPass, BandPass, BandStop }
 
 /* User-defined structures */
 
 pub struct Arrival
 {
-	mics: u8,					/* mics in phased array */
-	radius: f32,				/* radius in meters */
-	freq: f32,					/* signal frequency in hertz */
-	sources: u8,				/* number of sources */
-	samples: TimeSamples 	/* cascaded signal data */
+	pub mics: u8,					/* mics in phased array */
+	pub radius: f32,				/* radius in meters */
+	pub freq: f32,					/* signal frequency in hertz */
+	pub sources: u8,				/* number of sources */
+	pub samples: TimeSamples 	/* cascaded signal data */
 }
 
 pub struct Beamform
 {
-	mics: u8,					/* mics in phased array */
-	freq: f32,					/* signal frequency in hertz */
-	radius: f32,				/* radius in meters */
-	theta: f32,					/* arrival angle in degrees */
-	samples: TimeSamples		/* cascaded signal data */
+	pub mics: u8,					/* mics in phased array */
+	pub freq: f32,					/* signal frequency in hertz */
+	pub radius: f32,				/* radius in meters */
+	pub theta: f32,					/* arrival angle in degrees */
+	pub samples: TimeSamples		/* cascaded signal data */
 }
 
 pub struct Plot
 {
-	title: &str,				/* plot name */
-	width: f64,					/* plot line width */
-	color: Color,				/* plot line color */
-	sample: TimeSample		/* sample to be plotted */
+	pub title: String,				/* plot name */
+	pub width: f64,					/* plot line width */
+	pub color: Color,				/* plot line color */
+	pub sample: TimeSample		/* sample to be plotted */
 }
 
 /* Helper functions */
@@ -62,6 +67,27 @@ pub fn deg_to_rad(deg: f64) -> f64
 pub fn rad_to_deg(rad: f64) -> f64
 {
 	rad * 180.0 / std::f64::consts::PI
+}
+
+fn j0(x: f64) -> f64 
+{
+	let x_half = x / 2.0;
+   let mut term = 1.0;
+   let mut sum = 1.0;
+   let mut k = 1;
+
+   if x == 0.0 { return 1.0; }
+
+	loop 
+	{
+      term *= (x_half / k as f64).powi(2);
+      let next_sum = sum + term;
+		
+      if next_sum == sum { break; }
+      sum = next_sum;
+      k += 1;
+   }
+   sum
 }
 
 /* Costum library modules */
