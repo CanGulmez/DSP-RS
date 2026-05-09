@@ -1,5 +1,5 @@
 /**
- * Digital Signal Processing
+ * Digital Signal Processing in Rust
  */
 
 /* Global constants */
@@ -7,8 +7,8 @@
 pub const MAX_MICS: u8 = 24;
 pub const MAX_SOURCES: u8 = 8;
 pub const SOUND_SPEED: f64 = 343.0;		/* m/s */
-pub const PLOT_MARGIN: u32 = 40;			/* pixel */
-pub const PLOT_GRID: u32 = 20;			/* pixel */
+pub const PLOT_MARGIN: f64 = 40.0;		/* pixel */
+pub const PLOT_GRID: f64 = 20.0;			/* pixel */
 
 /* User-defined data types */
 
@@ -19,7 +19,7 @@ pub type FreqSample = Vec<ComplexData>;
 
 /* User-defined enumerations */
 
-#[derive(PartialEq, PartialOrd)]
+#[derive(PartialEq, PartialOrd, Copy, Clone)]
 pub enum Color { Black = 1, White, Red, Green, Blue, Yellow, Magenta, 
 					  Cyan, Orange, Pink, Brown, Purple, Silver, Gold }
 
@@ -45,14 +45,14 @@ pub struct Beamform
 	pub mics: u8,					/* mics in phased array */
 	pub freq: f32,					/* signal frequency in hertz */
 	pub radius: f32,				/* radius in meters */
-	pub theta: f32,					/* arrival angle in degrees */
-	pub samples: TimeSamples		/* cascaded signal data */
+	pub theta: f32,				/* arrival angle in degrees */
+	pub samples: TimeSamples	/* cascaded signal data */
 }
 
 pub struct Plot
 {
-	pub title: String,				/* plot name */
-	pub width: f64,					/* plot line width */
+	pub title: String,			/* plot name */
+	pub width: f64,				/* plot line width */
 	pub color: Color,				/* plot line color */
 	pub sample: TimeSample		/* sample to be plotted */
 }

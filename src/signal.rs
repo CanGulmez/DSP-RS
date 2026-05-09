@@ -3,7 +3,8 @@
  */
 
 use crate::*;
-use rand::{thread_rng};
+use rand::*;
+use rand_distr::*;
 
 /**
  * Generate a normal (Gaussian) sample which has `mean` and 
@@ -13,9 +14,14 @@ pub fn normal(mean: f64, stddev: f64, length: usize) -> TimeSample
 {
 	let mut rng = thread_rng();
 	let mut res: TimeSample = Vec::new();
+	let normal = Normal::new(mean, stddev).unwrap();
 
 	assert!(length >= 1);
 
+	for _i in 0..length
+	{
+		res.push(normal.sample(&mut rng));
+	}
 	res
 }
 
