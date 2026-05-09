@@ -9,6 +9,7 @@ pub const MAX_SOURCES: u8 = 8;
 pub const SOUND_SPEED: f64 = 343.0;		/* m/s */
 pub const PLOT_MARGIN: f64 = 40.0;		/* pixel */
 pub const PLOT_GRID: f64 = 20.0;			/* pixel */
+const PLOT_ID: &str = "com.example";
 
 /* User-defined data types */
 
@@ -34,8 +35,8 @@ pub enum IIRFilter { LowPass = 1, HighPass, BandPass, BandStop }
 pub struct Arrival
 {
 	pub mics: u8,					/* mics in phased array */
-	pub radius: f32,				/* radius in meters */
-	pub freq: f32,					/* signal frequency in hertz */
+	pub radius: f64,				/* radius in meters */
+	pub freq: f64,					/* signal frequency in hertz */
 	pub sources: u8,				/* number of sources */
 	pub samples: TimeSamples 	/* cascaded signal data */
 }
@@ -43,9 +44,9 @@ pub struct Arrival
 pub struct Beamform
 {
 	pub mics: u8,					/* mics in phased array */
-	pub freq: f32,					/* signal frequency in hertz */
-	pub radius: f32,				/* radius in meters */
-	pub theta: f32,				/* arrival angle in degrees */
+	pub fs: f64,					/* sampling frequency in hertz */
+	pub radius: f64,				/* radius in meters */
+	pub theta: f64,				/* arrival angle in degrees */
 	pub samples: TimeSamples	/* cascaded signal data */
 }
 

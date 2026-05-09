@@ -8,8 +8,6 @@ use gtk4::prelude::*;
 use cairo::*;
 use std::rc::*;
 
-const PLOT_ID: &str = "com.github.CanGulmez";
-
 /**
  * Plot the `plot` including the sample and related metadata.
  */
@@ -49,7 +47,7 @@ pub fn __plot_activate(app: &Application, plot: Rc<Plot>) -> ()
 	window.present();
 }
 
-pub fn __plot_drawing_area(area: &DrawingArea, plot: &Plot, cr: &cairo::Context, 
+pub fn __plot_drawing_area(_area: &DrawingArea, plot: &Plot, cr: &cairo::Context, 
 									width: i32, height: i32) -> ()
 {
 	/* Set the background color. */
@@ -140,7 +138,7 @@ pub fn __plot_label_x(cr: &cairo::Context, plot: &Plot, width: i32, height: i32)
 	cr.show_text(&label).unwrap();
 }
 
-pub fn __plot_label_y(cr: &cairo::Context, width: i32, height: i32) -> ()
+pub fn __plot_label_y(cr: &cairo::Context, _width: i32, height: i32) -> ()
 {
 	let label: &str;
 	let margin: i32 = PLOT_MARGIN as i32;

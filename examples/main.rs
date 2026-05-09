@@ -11,9 +11,13 @@ fn main()
 	ssample = signal::sin(100.0, 700.0, 1500.0, 0.0, 256);
 	res = time::add(&fsample, &ssample);
 
-	let filtered: TimeSample;
+	let transformed: FreqSample = transform::dft_real(&res);
 
-	filtered = filter::fir_low_pass(&res, 300.0, 1500.0, 65);
+	let mag: TimeSample = freq::magnitude(&transformed);
+
+	// let filtered: TimeSample;
+
+	// filtered = filter::fir_high_pass(&res, 300.0, 1500.0, 65);
 
 	// println!("{:?}", res);
 
@@ -25,7 +29,7 @@ fn main()
 		title: String::from("Simple Plot"),
 		width: 2.0,
 		color: Color::Purple,
-		sample: filtered
+		sample: mag
 	};
 	
 	plot::plot(&plot);

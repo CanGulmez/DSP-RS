@@ -67,18 +67,19 @@ pub fn sin(a: f64, fc: f64, fs: f64, theta: f64, length: usize) -> TimeSample
  */
 pub fn sinc(a: f64, fc: f64, fs: f64, theta: f64, length: usize) -> TimeSample
 {
-	let rad: f64;
-	let mut arg: f64;
-	let mut res: TimeSample = Vec::new();
+	let rad = deg_to_rad(theta);
+   let two_fc = 2.0 * fc;
+   let pi = std::f64::consts::PI;
+   let mut res = Vec::new();
 
-	assert!(fc > 0.0 && fs >= fc * 2.0);
-
-	rad = deg_to_rad(theta);
-	for i in 0..length
+   for i in 0..length 
 	{
-		arg = 2.0 * std::f64::consts::PI * fc / fs * i as f64;
-		res.push(if arg.abs() < 1e-6 { a } else { a * (arg + rad).sin() / arg });
-	}
+      let t = i as f64 / fs;
+      let x = two_fc * t;
+      let arg = pi * x;
+      res.push(if arg.abs() < 1e-9 { a * two_fc } 
+					else { a * two_fc * (arg + rad).sin() / arg });
+   }
 	res
 }
 

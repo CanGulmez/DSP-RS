@@ -79,7 +79,7 @@ pub fn fir_high_pass(sample: &TimeSample, fc: f64, fs: f64, taps: u32) -> TimeSa
  */
 pub fn fir_band_pass(sample: &TimeSample, fc1: f64, fc2: f64, fs: f64, taps: u32) -> TimeSample
 {
-	time::sub(&fir_low_pass(sample, fc1, fs, taps), &fir_low_pass(sample, fc2, fs, taps))
+	time::sub(&fir_low_pass(sample, fc2, fs, taps), &fir_low_pass(sample, fc1, fs, taps))
 }
 
 /**
@@ -95,8 +95,10 @@ pub fn fir_band_stop(sample: &TimeSample, fc1: f64, fc2: f64, fs: f64, taps: u32
  */
 pub fn iir(sample: &TimeSample, filter: IIRFilter, fc: f64, fs: f64, q: f64) -> TimeSample
 {
-	let w0: f64 =  2.0 * std::f64::consts::PI * fc / fs;
-	let alpha: f64 = w0.sin() / (2.0 * q);
+	let w0 = 2.0 * std::f64::consts::PI * fc / fs;
+	let cos_w0 = w0.cos();
+	let sin_w0 = w0.sin();
+	let alpha = sin_w0 / (2.0 * q);
 	let (a0, mut b0, mut b1, mut b2, 
 		  mut a1, mut a2): (f64, f64, f64, f64, f64, f64);
 	let (mut x1, mut x2, mut y1, mut y2): (f64, f64, f64, f64) = (0.0, 0.0, 0.0, 0.0);
@@ -110,27 +112,26 @@ pub fn iir(sample: &TimeSample, filter: IIRFilter, fc: f64, fs: f64, q: f64) -> 
 	match filter
 	{
 		IIRFilter::LowPass => {
-			b0 = (1.0 - w0.cos()) / 2.0;
-			b1 = 1.0 - w0.cos(); b2 = b0;
-			a1 = -2.0 * w0.cos(); a2 = 1.0 - alpha;
-		},
-		IIRFilter::HighPass => {
-			b0 = (1.0 + w0.cos()) / 2.0;
-			b1 = -(1.0 + w0.cos()); b2 = b0;
-			a1 = -2.0 * w0.cos(); a2 = 1.0 - alpha;
-		},
-		IIRFilter::BandPass => {
-			b0 = alpha;
-			b1 = 0.0; b2 = -alpha;
-			a1 = -2.0 * w0.cos(); a2 = 1.0 - alpha;
-		},
-		IIRFilter::BandStop => {
-			b0 = 1.0;
-			b1 = -2.0 * w0.cos(); b2 = b0;
-			a1 = -2.0 * w0.cos(); a2 = 1.0 - alpha;
+      	b0 = (1.0 - cos_w0) / 2.0; b1 = 1.0 - cos_w0;
+      	b2 = b0; a0 = 1.0 + alpha;
+      	a1 = -2.0 * cos_w0; a2 = 1.0 - alpha;
+    	}
+    	IIRFilter::HighPass => {
+      	b0 = (1.0 + cos_w0) / 2.0; b1 = -(1.0 + cos_w0);
+      	b2 = b0; a0 = 1.0 + alpha;
+      	a1 = -2.0 * cos_w0; a2 = 1.0 - alpha;
+    	}
+    	IIRFilter::BandPass => {
+      	b0 = alpha; b1 = 0.0; 
+			b2 = -alpha; a0 = 1.0 + alpha; 
+			a1 = -2.0 * cos_w0; a2 = 1.0 - alpha;
+    	}
+    	IIRFilter::BandStop => {
+      	b0 = 1.0; b1 = -2.0 * cos_w0;
+      	b2 = 1.0; a0 = 1.0 + alpha;
+      	a1 = -2.0 * cos_w0; a2 = 1.0 - alpha;
 		}
 	}
-	a0 = 1.0 + alpha;
 	b0 /= a0; b1 /= a0; b2 /= a0; a1 /= a0; a2 /= a0;
 
 	/* Collect the filtered data using IIR coefficients. */

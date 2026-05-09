@@ -28,6 +28,8 @@ pub fn random(base: f64, ceil: f64, length: u32) -> TimeSample
  */
 pub fn add(fsample: &TimeSample, ssample: &TimeSample) -> TimeSample
 {
+	assert!(fsample.len() == ssample.len());
+	
 	fsample.iter().zip(ssample.iter()).map(|(x, y)| { x + y }).collect()
 }
 
@@ -36,6 +38,8 @@ pub fn add(fsample: &TimeSample, ssample: &TimeSample) -> TimeSample
  */
 pub fn sub(fsample: &TimeSample, ssample: &TimeSample) -> TimeSample
 {
+	assert!(fsample.len() == ssample.len());
+
 	fsample.iter().zip(ssample.iter()).map(|(x, y)| { x - y }).collect()
 }
 
@@ -52,6 +56,8 @@ pub fn scalar_mul(sample: &TimeSample, scalar: f64) -> TimeSample
  */
 pub fn dot_mul(fsample: &TimeSample, ssample: &TimeSample) -> TimeSample
 {
+	assert!(fsample.len() == ssample.len());
+
 	fsample.iter().zip(ssample.iter()).map(|(x, y)| { x * y }).collect()
 }
 
@@ -276,7 +282,7 @@ pub fn crest_factor(sample: &TimeSample) -> f64
 pub fn skewness(sample: &TimeSample) -> f64
 {
 	sample.iter().copied().map(|data| { ((data - mean(sample)) / 
-		stddev(sample)).powf(3.0) }).sum()
+		stddev(sample)).powf(3.0) }).sum::<f64>() / sample.len() as f64
 }
 
 /**
@@ -399,7 +405,7 @@ pub fn clip(sample: &TimeSample, base: f64, ceil: f64) -> TimeSample
  */
 pub fn convolve(fsample: &TimeSample, ssample: &TimeSample) -> TimeSample
 {
-	let mut res: TimeSample = vec![0.0; fsample.len() + ssample.len()];
+	let mut res: TimeSample = vec![0.0; fsample.len() + ssample.len() - 1];
 
 	for i in 0..fsample.len()
 	{
@@ -461,7 +467,7 @@ pub fn cross_corr(fsample: &TimeSample, ssample: &TimeSample) -> TimeSample
    for lag in -(len as i32 - 1)..(len as i32) 
 	{
       let shifted = shift(ssample, lag);
-      let multiplied = dot_mul(ssample, &shifted);
+      let multiplied = dot_mul(fsample, &shifted);
       let sum: f64 = multiplied.iter().sum();
       res[(lag + len as i32 - 1) as usize] = sum;
    }

@@ -59,8 +59,8 @@ pub fn dot_mul(fsample: &FreqSample, ssample: &FreqSample) -> FreqSample
 
 	for i in 0..fsample.len()
 	{
-		let real: f64 = fsample[i][0] * ssample[i][0];
-		let imag: f64 = fsample[i][1] * ssample[i][1];
+		let real: f64 = fsample[i][0] * ssample[i][0] - fsample[i][1] * ssample[i][1];
+		let imag: f64 = fsample[i][0] * ssample[i][1] + fsample[i][1] * ssample[i][0];
 		res.push([real, imag]);
 	}
 	res
@@ -103,7 +103,7 @@ pub fn magnitude(sample: &FreqSample) -> TimeSample
  */
 pub fn phase(sample: &FreqSample) -> TimeSample
 {
-	sample.iter().copied().map(|[re, im]| { rad_to_deg((im / re).atan()) }).collect()
+	sample.iter().copied().map(|[re, im]| { rad_to_deg(im.atan2(re)) }).collect()
 }
 
 /**
@@ -150,19 +150,13 @@ pub fn spectral_centroid(sample: &FreqSample, fs: f64) -> f64
  */
 pub fn spectral_flatness(sample: &FreqSample) -> f64
 {
-	let mut ari: f64 = 0.0;
-	let mut geo: f64 = 0.0;
-	let magnituded: TimeSample;
-
-	magnituded = magnitude(sample);
-	for i in 0..sample.len()
-	{
-		geo += magnituded[i];
-		ari += magnituded[i];
-	}
-	geo = geo.powf(1.0 / sample.len() as f64);
-	ari = ari / sample.len() as f64;
-	geo / ari
+	let mag = magnitude(sample);
+   let n = mag.len() as f64;
+   let sum_log: f64 = mag.iter().map(|&x| x.ln()).sum();
+   let geo_mean = (sum_log / n).exp();
+   let arith_mean = mag.iter().sum::<f64>() / n;
+	
+   geo_mean / arith_mean
 }
 
 /**
