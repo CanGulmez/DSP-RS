@@ -9,7 +9,7 @@ pub const MAX_SOURCES: u8 = 8;
 pub const SOUND_SPEED: f64 = 343.0;		/* m/s */
 pub const PLOT_MARGIN: f64 = 40.0;		/* pixel */
 pub const PLOT_GRID: f64 = 20.0;			/* pixel */
-const PLOT_ID: &str = "com.example";
+const PLOT_ID: &str = "com.example.dsp-rs";
 
 /* User-defined data types */
 
