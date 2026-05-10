@@ -2,6 +2,16 @@
 name = "dsp-rs"
 version = "0.1.0"
 edition = "2024"
+authors = ["Can Gulmez <ahmetcangulmez02@gmail.com>"]
+description = "Digital Signal Processing in Rust"
+license = "MIT"
+repository = "https://github.com/CanGulmez/DSP-RS"
+readme = "README.md"
+keywords = ["math", "science", "signal processing"]
+homepage = "https://github.com/CanGulmez/DSP-RS"
+
+[lib]
+name = "dsp"
 
 [dependencies]
 rand = "0.8"
