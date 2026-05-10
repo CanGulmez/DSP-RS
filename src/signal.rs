@@ -77,7 +77,7 @@ pub fn sinc(a: f64, fc: f64, fs: f64, theta: f64, length: usize) -> TimeSample
       let t = i as f64 / fs;
       let x = two_fc * t;
       let arg = pi * x;
-      res.push(if arg.abs() < 1e-9 { a * two_fc } 
+      res.push(if arg.abs() < 1e-9 { a } 
 					else { a * two_fc * (arg + rad).sin() / arg });
    }
 	res

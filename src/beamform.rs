@@ -18,6 +18,8 @@ pub fn delay_sum(beamform: &Beamform) -> TimeSample
 	let mut delays = vec![0.0; len];
 	let mut aligned: TimeSamples = Vec::new();
 	let mut res: TimeSample = vec![0.0; dlen];
+
+	assert_beamform(beamform);
 	
 	/* Calculate the delays between uniform microphones. */
 	for i in 0..len
@@ -41,10 +43,7 @@ pub fn delay_sum(beamform: &Beamform) -> TimeSample
 	/* Enhance the all samples into one result sample. */
 	for i in 0..len
 	{
-		for j in 0..dlen
-		{
-			res[j] += aligned[i][j];
-		}
+		for j in 0..dlen { res[j] += aligned[i][j]; }
 	}
 	res
 }

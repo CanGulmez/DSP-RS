@@ -15,6 +15,8 @@ pub fn plot(plot: &Plot) -> ()
 {
 	let app: Application;
 
+	assert!(plot.sample.len() > 1);
+
 	/* Create a new plot without the reference. */
 	let plot = Rc::new( Plot {
 		title: plot.title.clone(), width: plot.width,
@@ -204,7 +206,6 @@ pub fn __plot_to_rgb(color: Color) -> (f64, f64, f64)
 	match color
 	{
 		Color::Black => { rgb.0 = 0.0; rgb.1 = 0.0; rgb.2 = 0.0; },
-		Color::White => { rgb.0 = 1.0; rgb.1 = 1.0; rgb.2 = 1.0; },
 		Color::Red => { rgb.0 = 1.0; rgb.1 = 0.0; rgb.2 = 0.0; },
 		Color::Green => { rgb.0 = 0.0; rgb.1 = 1.0; rgb.2 = 0.0; },
 		Color::Blue => { rgb.0 = 0.0; rgb.1 = 0.0; rgb.2 = 1.0; },
